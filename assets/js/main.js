@@ -38,11 +38,22 @@
     { title: 'Документи', url: 'dokumenti.html', keywords: 'pdf постапка ценовник текстил договор' },
     { title: 'Партнери', url: 'partneri.html', keywords: 'производители договорени' },
     { title: 'Ценовник 2026', url: SITE.priceList, keywords: 'ценовник 2026 цена колектив' },
+    {
+      title: 'Начин и постапка за избор на правно или физичко лице за собирање, транспорт, складирање и/или преработка на отпаден текстил – 2026 година',
+      url: 'assets/docs/POSTAPKA-MATRESO-2026.pdf',
+      keywords: 'постапка matreso 2026 текстил',
+    },
   ];
 
   const PARTNERS = [];
 
   const DOCUMENTS = [
+    {
+      file: 'assets/docs/POSTAPKA-MATRESO-2026.pdf',
+      title:
+        'Начин и постапка за избор на правно или физичко лице за собирање, транспорт, складирање и/или преработка на отпаден текстил – 2026 година',
+      type: 'PDF',
+    },
     {
       file: 'assets/docs/POSTAPKA-MATRESO-2025.pdf',
       title:
