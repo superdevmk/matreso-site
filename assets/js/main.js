@@ -78,6 +78,15 @@
     },
   ];
 
+  const MEMBERSHIP_DOCS = [
+    {
+      file: 'assets/docs/registacija-template.pdf',
+      title:
+        'Барање за регистрација на производител/увозник во регистарот за производители со проширена одговорност',
+      type: 'PDF',
+    },
+  ];
+
   const currentPage = document.body.dataset.page || '';
 
   function buildNavLink(item) {
@@ -365,6 +374,7 @@
   }
 
   function extractDocYear(doc) {
+    if (doc.year != null && doc.year !== '') return String(doc.year);
     const fromTitle = doc.title.match(/20\d{2}/);
     if (fromTitle) return fromTitle[0];
     const fromFile = doc.file.match(/20\d{2}/);
@@ -400,11 +410,21 @@
     });
   }
 
-  function renderDocuments() {
+  async function renderDocuments() {
     const container = document.getElementById('doc-list');
     if (!container) return;
 
-    container.innerHTML = DOCUMENTS.map(
+    const page = document.body.dataset.page;
+    let docs = DOCUMENTS;
+    if (page === 'membership') docs = MEMBERSHIP_DOCS;
+    else if (page !== 'documents') return;
+
+    if (window.SiteDocuments) {
+      const pageSlug = page === 'membership' ? 'zachlenuvanje' : 'dokumenti';
+      docs = await window.SiteDocuments.resolveDocs(pageSlug, docs);
+    }
+
+    container.innerHTML = docs.map(
       (doc) => {
         const year = extractDocYear(doc);
         const yearTag = year ? `<span class="doc-year">${year}</span>` : '';
@@ -519,7 +539,7 @@
     initSlider();
     initFadeUp();
     initContactForm();
-    renderDocuments();
+    void renderDocuments();
     renderPartners();
     initBackToTop();
   });
