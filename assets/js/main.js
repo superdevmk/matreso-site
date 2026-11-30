@@ -29,8 +29,8 @@
     { href: 'kontakt.html', label: 'Контакт', id: 'contact' },
     { href: 'zachlenuvanje.html', label: 'Зачленување', id: 'membership' },
     { href: 'dokumenti.html', label: 'Документи', id: 'documents' },
-    { href: SITE.webDrive, label: 'WEB ПРИСТАП', id: 'web-access', external: true },
     { href: 'partneri.html', label: 'Партнери', id: 'partners' },
+    { href: SITE.webDrive, label: 'WEB ПРИСТАП', id: 'web-access', external: true },
   ];
 
   const SEARCH_INDEX = [
@@ -39,8 +39,8 @@
     { title: 'Контакт', url: 'kontakt.html', keywords: `адреса email телефон ${SITE.email}` },
     { title: 'Зачленување', url: 'zachlenuvanje.html', keywords: 'регистрација членство производител' },
     { title: 'Документи', url: 'dokumenti.html', keywords: 'pdf постапка ценовник текстил договор' },
-    { title: 'WEB ПРИСТАП', url: SITE.webDrive, keywords: 'drive google web пристап документи' },
     { title: 'Партнери', url: 'partneri.html', keywords: 'производители договорени' },
+    { title: 'WEB ПРИСТАП', url: SITE.webDrive, keywords: 'drive google web пристап документи' },
     { title: 'Ценовник 2026', url: SITE.priceList, keywords: 'ценовник 2026 цена колектив' },
     {
       title: 'Начин и постапка за избор на правно или физичко лице за собирање, транспорт, складирање и/или преработка на отпаден текстил – 2026 година',
